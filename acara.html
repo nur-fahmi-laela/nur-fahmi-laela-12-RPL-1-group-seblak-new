@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cutie Accessories - Acara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #D2B48C;
+            --secondary-color: #F5E8D0;
+            --accent-color: #8B4513;
+            --text-color: #5A3E2A;
+            --light-color: #FFF8E1;
+            --heart-color: #5A3E2A;
+        }
+        
+        /* ===== BASE STYLES ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: rotate(-10deg);
+        }
+        
+        .store-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .tagline {
+            font-size: 12px;
+            color: var(--text-color);
+            display: block;
+            margin-top: -5px;
+            font-style: italic;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--light-color);
+            transform: translateY(-2px);
+        }
+        
+        .nav-icon {
+            font-size: 16px;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* ===== MAIN CONTENT STYLES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        /* ===== EVENT HIGHLIGHT STYLES ===== */
+        .event-highlight {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .highlight-banner {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-title {
+            color: var(--accent-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-desc {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            background-color: var(--primary-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            min-width: 70px;
+        }
+        
+        .countdown-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .countdown-label {
+            font-size: 12px;
+            color: var(--text-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--text-color);
+            transform: translateY(-2px);
+        }
+        
+        /* ===== EVENT CATEGORIES STYLES ===== */
+        .event-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .event-category {
+            padding: 8px 15px;
+            background-color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .event-category.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        /* ===== EVENTS GRID STYLES ===== */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 15px;
+        }
+        
+        .event-date {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .event-title {
+            margin: 10px 0;
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+        
+        .event-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .event-type {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .type-sale {
+            background-color: #FFE0E0;
+            color: #D32F2F;
+        }
+        
+        .type-festive {
+            background-color: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .type-holiday {
+            background-color: #E8F5E9;
+            color: #388E3C;
+        }
+        
+        /* ===== RECOMMENDATIONS STYLES ===== */
+        .recommendations {
+            margin-top: 40px;
+        }
+        
+        .recommendations-header {
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+        
+        .recommendations-title {
+            color: var(--accent-color);
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .recommendations-grid {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        
+        .recommendations-grid::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .recommendation-item {
+            flex: 0 0 150px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .recommendation-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .recommendation-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 6px;
+            color: var(--text-color);
+        }
+        
+        /* ===== FOOTER STYLES ===== */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="capibara.png" alt="CUTIE ACCESSORIES Logo" class="logo">
+            <div>
+                <span class="store-name">CUTIE ACCESSORIES</span>
+                <span class="tagline">Cute toys for your comfort</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="beranda.html"><i class="fas fa-home nav-icon"></i> Home</a>
+            <a href="kategori.html"><i class="fas fa-list nav-icon"></i> Category</a>
+            <a href="acara.html"><i class="fas fa-info-circle nav-icon"></i> Event</a>
+            <a href="pemesanan.html"><i class="fas fa-shopping-cart nav-icon cart-icon"></i> Order</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT SECTION -->
+    <div class="container">
+        <h1>Special Events</h1>
+        
+        <!-- EVENT HIGHLIGHT -->
+        <div class="event-highlight">
+            <img src="11 11 flash sale commercial.jpeg" alt="Flash Sale 11.11" class="highlight-banner">
+            <h2 class="highlight-title">FLASH SALE 11.11 - Discount Up To 70%</h2>
+            <p class="highlight-desc">Celebrate double day 11.11 with massive discounts across all products! Promo valid for 24 hours only on November 11, 2023. Don't miss this opportunity!</p>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <button class="btn-primary">
+                View Promo Products <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <!-- EVENT CATEGORIES -->
+        <div class="event-categories">
+            <div class="event-category active">All Events</div>
+            <div class="event-category">Flash Sale</div>
+            <div class="event-category">Holidays</div>
+            <div class="event-category">Religious</div>
+            <div class="event-category">Double Dates</div>
+        </div>
+        
+        <!-- EVENTS GRID -->
+        <div class="events-grid">
+            <!-- Event 1 -->
+            <div class="event-card">
+                <img src="eventnewyear.jpg" alt="New Year Sale" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">January, 1 2025</span>
+                    <h3 class="event-title">New Year Mega Sale</h3>
+                    <p class="event-desc">Start the new year with special discounts up to 50% on selected products.</p>
+                    <span class="event-type type-sale">Flash Sale</span>
+                </div>
+            </div>
+            
+            <!-- Event 2 -->
+            <div class="event-card">
+                <img src="eventramadhan.jpg" alt="Ramadhan Sale" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">March 10 - April 10 2025</span>
+                    <h3 class="event-title">Ramadhan Special Promo</h3>
+                    <p class="event-desc">Discounts up to 40% + 10% cashback for Ramadhan preparations.</p>
+                    <span class="event-type type-festive">Religious</span>
+                </div>
+            </div>
+            
+            <!-- Event 3 -->
+            <div class="event-card">
+                <img src="eventcristmas.jpg" alt="Christmas" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">December, 25 2025</span>
+                    <h3 class="event-title">Christmas sale "Merry Christmas"</h3>
+                    <p class="event-desc">Discounts up to 60% + free shipping nationwide.</p>
+                    <span class="event-type type-sale">Double Dates</span>
+                </div>
+            </div>
+            
+            <!-- Event 4 -->
+            <div class="event-card">
+                <img src="eventindependence.jpg" alt="Independence Day" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">August, 17 2025</span>
+                    <h3 class="event-title">Independence Day Promo</h3>
+                    <p class="event-desc">Celebrate Indonesia's 79th Independence Day with 17% discounts.</p>
+                    <span class="event-type type-holiday">Holidays</span>
+                </div>
+            </div>
+            
+            <!-- Event 5 -->
+            <div class="event-card">
+                <img src="eventvalentine.jpg" alt="Valentine Sale" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">February, 14 2025</span>
+                    <h3 class="event-title">Valentine's Day Special</h3>
+                    <p class="event-desc">Give the best gifts to your loved ones with 25% special discounts.</p>
+                    <span class="event-type type-festive">Holidays</span>
+                </div>
+            </div>
+            
+            <!-- Event 6 -->
+            <div class="event-card">
+                <img src="eventchinesnewyear.jpg" alt="Chinese New Year" class="event-image">
+                <div class="event-details">
+                    <span class="event-date">February, 10 2025</span>
+                    <h3 class="event-title">Chinese New Year Sale</h3>
+                    <p class="event-desc">Chinese New Year promo with discounts up to 30% + digital angpao bonus.</p>
+                    <span class="event-type type-festive">Holidays</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <p>&copy; 2025 CUTIE ACCESSORIES. All rights reserved.</p>
+        <p>Cute accessories for your comfort and happiness</p>
+    </footer>
+</body>
+</html>

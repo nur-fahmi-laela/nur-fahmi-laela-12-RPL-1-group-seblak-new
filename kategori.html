@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cutie Accessories - Kategori</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary-color: #D2B48C;
+            --secondary-color: #F5E8D0;
+            --accent-color: #8B4513;
+            --text-color: #5A3E2A;
+            --light-color: #FFF8E1;
+            --heart-color: #5A3E2A;
+        }
+        
+        /* ===== BASE STYLES ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: rotate(-10deg);
+        }
+        
+        .store-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .tagline {
+            font-size: 12px;
+            color: var(--text-color);
+            display: block;
+            margin-top: -5px;
+            font-style: italic;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--light-color);
+            transform: translateY(-2px);
+        }
+        
+        .nav-icon {
+            font-size: 16px;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* ===== MAIN CONTENT STYLES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        /* ===== CATEGORIES STYLES ===== */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .category-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .category-name {
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        /* ===== RECOMMENDATIONS STYLES ===== */
+        .recommendations {
+            margin-top: 40px;
+        }
+        
+        .recommendations-header {
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+        
+        .recommendations-title {
+            color: var(--accent-color);
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .recommendations-grid {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        
+        .recommendations-grid::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .recommendation-item {
+            flex: 0 0 150px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .recommendation-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .recommendation-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 6px;
+            color: var(--text-color);
+        }
+        
+        /* ===== FOOTER STYLES ===== */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="capibara.png" alt="CUTIE ACCESSORIES Logo" class="logo">
+            <div>
+                <span class="store-name">CUTIE ACCESSORIES</span>
+                <span class="tagline">Cute toys for your comfort</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="beranda.html"><i class="fas fa-home nav-icon"></i> Home</a>
+            <a href="kategori.html"><i class="fas fa-list nav-icon"></i> Category</a>
+            <a href="acara.html"><i class="fas fa-info-circle nav-icon"></i> Event</a>
+            <a href="pemesanan.html"><i class="fas fa-shopping-cart nav-icon cart-icon"></i> Order</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT SECTION -->
+    <div class="container">
+        <h1>Kategori Produk Kami</h1>
+        
+        <div class="categories">
+           
+            <div class="category-card">
+                <img src="capibara plush.jpeg" alt="Plush Toys" class="category-image">
+                <div class="category-name">Plush Toys</div>
+            </div>
+            
+            <div class="category-card">
+                <img src="keychain.jpg" alt="Keychains" class="category-image">
+                <div class="category-name">Keychains</div>
+            </div>
+            
+        
+            <div class="category-card">
+                <img src="necklace.jpeg" alt="Necklace" class="category-image">
+                <div class="category-name">Necklace</div>
+            </div>
+            
+            <div class="category-card">
+                <img src="earing.jpg" alt="Earrings" class="category-image">
+                <div class="category-name">Earrings</div>
+            </div>
+            
+           
+            <div class="category-card">
+                <img src="Bandanas.jpeg" alt="Bandana" class="category-image">
+                <div class="category-name">Bandana</div>
+            </div>
+            
+            <div class="category-card">
+                <img src="hair ties.jpeg" alt="Hair Ties" class="category-image">
+                <div class="category-name">Hair Ties</div>
+            </div>
+            
+            
+            <div class="category-card">
+                <img src="hair clips.jpg" alt="Hairclip" class="category-image">
+                <div class="category-name">Hairclip</div>
+            </div>
+            
+            
+            <div class="category-card">
+                <img src="Phone Strap.jpeg" alt="Phone Strap" class="category-image">
+                <div class="category-name">Phone Strap</div>
+            </div>
+            
+            <div class="category-card">
+                <img src="phone case.jpeg" alt="Phone Cases" class="category-image">
+                <div class="category-name">Phone Cases</div>
+            </div>
+
+            <div class="category-card">
+                <img src="rings.jpeg" alt="Rings" class="category-image">
+                <div class="category-name">Rings</div>
+            </div>
+
+            <div class="category-card">
+                <img src="bracelet.jpg" alt="Bracelet" class="category-image">
+                <div class="category-name">Bracelet</div>
+            </div>
+
+            <div class="category-card">
+                <img src="watch.jpeg" alt="Watch" class="category-image">
+                <div class="category-name">Watch</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+        <p>&copy; 2025 CUTIE ACCESSORIES. All rights reserved.</p>
+        <p>Cute accessories for your comfort and happiness</p>
+    </footer>
+</body>
+</html>
